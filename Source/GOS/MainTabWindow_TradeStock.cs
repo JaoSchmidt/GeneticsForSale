@@ -5,7 +5,8 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
-namespace WDYS
+// clang-format off
+namespace GOS
 {
     internal class MainTabWindow_TradeStock : MainTabWindow
     {
@@ -95,12 +96,12 @@ namespace WDYS
 
             // Search bar
             Rect labelRect = new Rect(0f, 10f + num, 150f, 30f);
-            Widgets.Label(labelRect, "WDYS.SearchBar".Translate());
+            Widgets.Label(labelRect, "GOS.SearchBar".Translate());
             Rect searchRect = new Rect(labelRect.width + 10f, 10f + num, inRect.width - labelRect.width - 116f, 30f);
             search = Widgets.TextField(searchRect, search);
             // Reset button
             Rect resetRect = new Rect(labelRect.width + searchRect.width + 20f, 10f + num, inRect.width - labelRect.width - searchRect.width - 36f, 30f);
-            if (Widgets.ButtonText(resetRect, "WDYS.Reset".Translate()))
+            if (Widgets.ButtonText(resetRect, "GOS.Reset".Translate()))
             {
                 ResetStocks();
                 ResetNegotiator();
@@ -109,7 +110,7 @@ namespace WDYS
                     traderRestockIn.SetOrAdd(t, (t.NextRestockTick - Find.TickManager.TicksGame).ToStringTicksToDays());
                 }
             }
-            TooltipHandler.TipRegion(resetRect, "WDYS.ResetToolTip".Translate());
+            TooltipHandler.TipRegion(resetRect, "GOS.ResetToolTip".Translate());
             num += 50f;
 
             // Draw pawn
@@ -119,7 +120,7 @@ namespace WDYS
                 Rect pawnIconRow = new Rect(10f, 10f + num, 40f, 40f);
                 Rect pawnTextRow = new Rect(70f, 10f + num, windowRect.width - 70f, 40f);
                 Widgets.ThingIcon(pawnIconRow, negotiator);
-                Widgets.Label(pawnTextRow, "WDYS.Pawn".Translate(negotiator.NameFullColored, negotiatorStat.ToStringPercent()));
+                Widgets.Label(pawnTextRow, "GOS.Pawn".Translate(negotiator.NameFullColored, negotiatorStat.ToStringPercent()));
                 num += 50f;
             }
 
@@ -132,13 +133,13 @@ namespace WDYS
             else if (traders.Count == 0)
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
-                Widgets.Label(mainRect, "WDYS.NoTrader".Translate());
+                Widgets.Label(mainRect, "GOS.NoTrader".Translate());
                 Text.Anchor = TextAnchor.UpperLeft;
             }
             else
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
-                Widgets.Label(mainRect, "WDYS.NeedTradeConsoleUI".Translate());
+                Widgets.Label(mainRect, "GOS.NeedTradeConsoleUI".Translate());
                 Text.Anchor = TextAnchor.UpperLeft;
             }
 
@@ -325,15 +326,15 @@ namespace WDYS
             Widgets.BeginScrollView(mainRect, ref scrollPosition, viewRect);
 
             count = 0f;
-            if (cachedTradeableFood.Count > 0 && lineFood > 0) Show("WDYS.Foods".Translate(), viewRect, mainRect, cachedTradeableFoodS, ref showFood);
-            if (cachedTradeableResourcesRaw.Count > 0 && lineRaw > 0) Show("WDYS.ResourcesRaw".Translate(), viewRect, mainRect, cachedTradeableResourcesRawS, ref showRaw);
-            if (cachedTradeableManufactured.Count > 0 && lineManufactured > 0) Show("WDYS.Manufactured".Translate(), viewRect, mainRect, cachedTradeableManufacturedS, ref showManufactured);
-            if (cachedTradeableApparel.Count > 0 && lineApparel > 0) Show("WDYS.Apparel".Translate(), viewRect, mainRect, cachedTradeableApparelS, ref showApparel);
-            if (cachedTradeableWeapons.Count > 0 && lineWeapons > 0) Show("WDYS.Weapons".Translate(), viewRect, mainRect, cachedTradeableWeaponsS, ref showWeapons);
-            if (cachedTradeableItem.Count > 0 && lineItem > 0) Show("WDYS.Items".Translate(), viewRect, mainRect, cachedTradeableItemS, ref showItem);
-            if (cachedTradeableBuildings.Count > 0 && lineBuildings > 0) Show("WDYS.Buildings".Translate(), viewRect, mainRect, cachedTradeableBuildingsS, ref showBuildings);
-            if (cachedTradeablePawns.Count > 0 && linePawns > 0) Show("WDYS.Pawns".Translate(), viewRect, mainRect, cachedTradeablePawnsS, ref showPawns);
-            if (cachedNoMainCat.Count > 0 && lineOthers > 0) Show("WDYS.Other".Translate(), viewRect, mainRect, cachedNoMainCatS, ref showOthers);
+            if (cachedTradeableFood.Count > 0 && lineFood > 0) Show("GOS.Foods".Translate(), viewRect, mainRect, cachedTradeableFoodS, ref showFood);
+            if (cachedTradeableResourcesRaw.Count > 0 && lineRaw > 0) Show("GOS.ResourcesRaw".Translate(), viewRect, mainRect, cachedTradeableResourcesRawS, ref showRaw);
+            if (cachedTradeableManufactured.Count > 0 && lineManufactured > 0) Show("GOS.Manufactured".Translate(), viewRect, mainRect, cachedTradeableManufacturedS, ref showManufactured);
+            if (cachedTradeableApparel.Count > 0 && lineApparel > 0) Show("GOS.Apparel".Translate(), viewRect, mainRect, cachedTradeableApparelS, ref showApparel);
+            if (cachedTradeableWeapons.Count > 0 && lineWeapons > 0) Show("GOS.Weapons".Translate(), viewRect, mainRect, cachedTradeableWeaponsS, ref showWeapons);
+            if (cachedTradeableItem.Count > 0 && lineItem > 0) Show("GOS.Items".Translate(), viewRect, mainRect, cachedTradeableItemS, ref showItem);
+            if (cachedTradeableBuildings.Count > 0 && lineBuildings > 0) Show("GOS.Buildings".Translate(), viewRect, mainRect, cachedTradeableBuildingsS, ref showBuildings);
+            if (cachedTradeablePawns.Count > 0 && linePawns > 0) Show("GOS.Pawns".Translate(), viewRect, mainRect, cachedTradeablePawnsS, ref showPawns);
+            if (cachedNoMainCat.Count > 0 && lineOthers > 0) Show("GOS.Other".Translate(), viewRect, mainRect, cachedNoMainCatS, ref showOthers);
 
             Widgets.EndScrollView();
             Text.Anchor = TextAnchor.UpperLeft;
@@ -516,7 +517,7 @@ namespace WDYS
             {
                 // Restock info
                 Rect settlementRestockRect = new Rect(num - 175f, 0f, 175f, rect.height);
-                Widgets.Label(settlementRestockRect, "WDYS.BeforeRestock".Translate(traderRestockIn[settlement]));
+                Widgets.Label(settlementRestockRect, "GOS.BeforeRestock".Translate(traderRestockIn[settlement]));
                 num -= 175f;
                 // Settlement name
                 Text.Anchor = TextAnchor.MiddleLeft;
@@ -534,8 +535,8 @@ namespace WDYS
                 if (Mouse.IsOver(jumpRect))
                 {
                     Widgets.DrawHighlight(jumpRect);
-                    var dist = traderTileDistance[settlement] != -1 && traderTileDistance[settlement] != int.MaxValue ? "WDYS.TilesAway".Translate(settlement.Name, traderTileDistance[settlement]) : "WDYS.NoPath".Translate();
-                    var silver = "WDYS.HaveXSilver".Translate(settlement.Name, tradersCurrency[trader]);
+                    var dist = traderTileDistance[settlement] != -1 && traderTileDistance[settlement] != int.MaxValue ? "GOS.TilesAway".Translate(settlement.Name, traderTileDistance[settlement]) : "GOS.NoPath".Translate();
+                    var silver = "GOS.HaveXSilver".Translate(settlement.Name, tradersCurrency[trader]);
                     TooltipHandler.TipRegion(jumpRect, dist + "\n" + silver + ".");
                 }
                 if (Widgets.ButtonInvisible(jumpRect))

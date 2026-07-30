@@ -1,7 +1,7 @@
 ﻿using RimWorld;
 using Verse;
 
-namespace WDYS
+namespace GOS
 {
     [StaticConstructorOnStartup]
     internal class DefAlterer

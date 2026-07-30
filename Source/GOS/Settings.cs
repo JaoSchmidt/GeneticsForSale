@@ -2,7 +2,7 @@
 using UnityEngine;
 using Verse;
 
-namespace WDYS
+namespace GOS
 {
     internal class WDYS_Settings : ModSettings
     {
@@ -41,20 +41,20 @@ namespace WDYS
         {
             Listing_Standard lst = new Listing_Standard();
             lst.Begin(inRect);
-            lst.CheckboxLabeled("WDYS.GlobalStockTab".Translate() + ": ", ref settings.activateGlobalStockTab);
+            lst.CheckboxLabeled("GOS.GlobalStockTab".Translate() + ": ", ref settings.activateGlobalStockTab);
             lst.GapLine();
-            lst.CheckboxLabeled("WDYS.NeedTradeConsole".Translate() + ": ", ref settings.needTradeConsole);
+            lst.CheckboxLabeled("GOS.NeedTradeConsole".Translate() + ": ", ref settings.needTradeConsole);
             lst.Gap();
-            lst.CheckboxLabeled("WDYS.OnlyIndustrial".Translate() + ": ", ref settings.onlyIndustrialAndHigher);
+            lst.CheckboxLabeled("GOS.OnlyIndustrial".Translate() + ": ", ref settings.onlyIndustrialAndHigher);
             lst.GapLine();
-            lst.CheckboxLabeled("WDYS.EnableMaxTile".Translate() + ": ", ref settings.activateMaxTile);
+            lst.CheckboxLabeled("GOS.EnableMaxTile".Translate() + ": ", ref settings.activateMaxTile);
             if (settings.activateMaxTile)
             {
-                lst.Label("WDYS.MaxDays".Translate(settings.maxTiles));
+                lst.Label("GOS.MaxDays".Translate(settings.maxTiles));
                 settings.maxTiles = lst.Slider(settings.maxTiles, 1f, 100f);
             }
             lst.GapLine();
-            lst.CheckboxLabeled("WDYS.OnlyShowReachable".Translate() + ": ", ref settings.onlyShowReachable);
+            lst.CheckboxLabeled("GOS.OnlyShowReachable".Translate() + ": ", ref settings.onlyShowReachable);
             lst.End();
             settings.Write();
         }

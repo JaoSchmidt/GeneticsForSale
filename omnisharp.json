@@ -1,0 +1,11 @@
+{
+  "MsBuild": {
+    "UseGlobalFramework": false,
+    "Platform": "AnyCPU",
+    "Configuration": "Debug"
+  },
+  "RoslynExtensions": {
+    "EnableAnalyzersSupport": true,
+    "EnableDecompilationSupport": true
+  }
+}

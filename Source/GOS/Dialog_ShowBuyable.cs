@@ -5,7 +5,7 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
-namespace WDYS
+namespace GOS
 {
     public class Dialog_ShowBuyable : Window
     {
@@ -62,7 +62,7 @@ namespace WDYS
             Rect titleRect = new Rect(0f, 0f, inRect.width, 60f);
             Text.Font = GameFont.Medium;
             Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(titleRect, "WDYS.WindowTitle".Translate(settlement.Name, (settlement.trader.NextRestockTick - Find.TickManager.TicksGame).ToStringTicksToDays()));
+            Widgets.Label(titleRect, "GOS.WindowTitle".Translate(settlement.Name, (settlement.trader.NextRestockTick - Find.TickManager.TicksGame).ToStringTicksToDays()));
             Text.Anchor = TextAnchor.UpperLeft;
             Text.Font = GameFont.Small;
             num += 60f;
@@ -70,7 +70,7 @@ namespace WDYS
 
             // Search bar
             Rect labelRect = new Rect(0f, 10f + num, 150f, 30f);
-            Widgets.Label(labelRect, "WDYS.SearchBar".Translate());
+            Widgets.Label(labelRect, "GOS.SearchBar".Translate());
             Rect searchRect = new Rect(labelRect.width + 10f, 10f + num, inRect.width - labelRect.width - 30f, 30f);
             search = Widgets.TextField(searchRect, search);
             num += 50f;
@@ -82,7 +82,7 @@ namespace WDYS
                 Rect pawnIconRow = new Rect(0f, 10f + num, 40f, 40f);
                 Rect pawnTextRow = new Rect(60f, 10f + num, windowRect.width - 60f, 40f);
                 Widgets.ThingIcon(pawnIconRow, negotiator);
-                Widgets.Label(pawnTextRow, "WDYS.Pawn".Translate(negotiator?.NameFullColored ?? "", negotiatorStat.ToStringPercent()));
+                Widgets.Label(pawnTextRow, "GOS.Pawn".Translate(negotiator?.NameFullColored ?? "", negotiatorStat.ToStringPercent()));
                 num += 50f;
             }
 
@@ -98,7 +98,7 @@ namespace WDYS
             FillMainRect(mainRect, search);
 
             Rect rect4 = new Rect((mainRect.width / 2f) - 80f, mainRect.y + mainRect.height + 40f, 160f, 40f);
-            if (Widgets.ButtonText(rect4, "WDYS.Quit".Translate(), true, true, true))
+            if (Widgets.ButtonText(rect4, "GOS.Quit".Translate(), true, true, true))
             {
                 Close(true);
             }
@@ -263,7 +263,7 @@ namespace WDYS
             {
                 int index = 0, n = 0;
                 Rect lRect = new Rect(0f, num, viewRect.width, 30f);
-                Widgets.CheckboxLabeled(lRect, "WDYS.Pawns".Translate(), ref showPawns);
+                Widgets.CheckboxLabeled(lRect, "GOS.Pawns".Translate(), ref showPawns);
                 num += 30f;
                 index++;
                 if (showPawns)
@@ -287,7 +287,7 @@ namespace WDYS
             {
                 int index = 0, n = 0;
                 Rect lRect = new Rect(0f, num, viewRect.width, 30f);
-                Widgets.CheckboxLabeled(lRect, "WDYS.Other".Translate(), ref showOthers);
+                Widgets.CheckboxLabeled(lRect, "GOS.Other".Translate(), ref showOthers);
                 num += 30f;
                 index++;
                 if (showPawns)

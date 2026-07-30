@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.30907.101
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WDYS", "WDYS.csproj", "{7F091A2F-0FE8-405B-BB85-4EB318B031E9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GOS", "GOS.csproj", "{7F091A2F-0FE8-405B-BB85-4EB318B031E9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

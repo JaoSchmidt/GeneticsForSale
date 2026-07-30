@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<WDYS.CommandShowSettlementGoods>What's for sale?</WDYS.CommandShowSettlementGoods>
-	<WDYS.CommandShowSettlementGoodsDesc>Show what this settlement sells.</WDYS.CommandShowSettlementGoodsDesc>
-	<WDYS.WindowTitle>{0} current trade stock ({1} before restock)</WDYS.WindowTitle>
-	<WDYS.BeforeRestock>{0} before restock</WDYS.BeforeRestock>
-	<WDYS.HaveXSilver>{0} have {1} silver</WDYS.HaveXSilver>
-	<WDYS.SearchBar>Search in trade stock: </WDYS.SearchBar>
-	<WDYS.MarketValue>Market value. This doesn't take into account your potential colonist price impact.</WDYS.MarketValue>
-	<WDYS.Pawn>{0} is your best trader ({1} improvement). Price will be shown according to this.</WDYS.Pawn>
-	<WDYS.NeedTradeConsoleUI>You need a powered trade console to receive trade stock information</WDYS.NeedTradeConsoleUI>
-	<WDYS.Pawns>Pawns</WDYS.Pawns>
-	<WDYS.ResourcesRaw>Raw resources</WDYS.ResourcesRaw>
-	<WDYS.Manufactured>Manufactured</WDYS.Manufactured>
-	<WDYS.Apparel>Apparel</WDYS.Apparel>
-	<WDYS.Weapons>Weapons</WDYS.Weapons>
-	<WDYS.Items>Items</WDYS.Items>
-	<WDYS.Buildings>Buildings</WDYS.Buildings>
-	<WDYS.Other>Other</WDYS.Other>
-	<WDYS.Foods>Foods</WDYS.Foods>
-	<WDYS.Quit>Close</WDYS.Quit>
-	<WDYS.Reset>Reset</WDYS.Reset>
-	<WDYS.ResetToolTip>Reset window.\n(This is not done automatically for performance reasons)</WDYS.ResetToolTip>
-	<WDYS>What's for sale?</WDYS>
+	<GOS.CommandShowSettlementGoods>What's for sale?</GOS.CommandShowSettlementGoods>
+	<GOS.CommandShowSettlementGoodsDesc>Show what this settlement sells.</GOS.CommandShowSettlementGoodsDesc>
+	<GOS.WindowTitle>{0} current trade stock ({1} before restock)</GOS.WindowTitle>
+	<GOS.BeforeRestock>{0} before restock</GOS.BeforeRestock>
+	<GOS.HaveXSilver>{0} have {1} silver</GOS.HaveXSilver>
+	<GOS.SearchBar>Search in trade stock: </GOS.SearchBar>
+	<GOS.MarketValue>Market value. This doesn't take into account your potential colonist price impact.</GOS.MarketValue>
+	<GOS.Pawn>{0} is your best trader ({1} improvement). Price will be shown according to this.</GOS.Pawn>
+	<GOS.NeedTradeConsoleUI>You need a powered trade console to receive trade stock information</GOS.NeedTradeConsoleUI>
+	<GOS.Pawns>Pawns</GOS.Pawns>
+	<GOS.ResourcesRaw>Raw resources</GOS.ResourcesRaw>
+	<GOS.Manufactured>Manufactured</GOS.Manufactured>
+	<GOS.Apparel>Apparel</GOS.Apparel>
+	<GOS.Weapons>Weapons</GOS.Weapons>
+	<GOS.Items>Items</GOS.Items>
+	<GOS.Buildings>Buildings</GOS.Buildings>
+	<GOS.Other>Other</GOS.Other>
+	<GOS.Foods>Foods</GOS.Foods>
+	<GOS.Quit>Close</GOS.Quit>
+	<GOS.Reset>Reset</GOS.Reset>
+	<GOS.ResetToolTip>Reset window.\n(This is not done automatically for performance reasons)</GOS.ResetToolTip>
+	<GOS>Genetics on sale</GOS>
 
-	<WDYS.OnlyIndustrial>Only industrial and higher tech level faction can send you their trade stock information</WDYS.OnlyIndustrial>
-  <WDYS.NeedTradeConsole>You need a trade console to receive trade stock information</WDYS.NeedTradeConsole>
-  <WDYS.GlobalStockTab>Global search tab</WDYS.GlobalStockTab>
-	<WDYS.MaxDays>Only get trade stock of settlements {0} tiles or less away from the negotiator's settlement/caravan</WDYS.MaxDays>
-	<WDYS.NoTrader>No traders available</WDYS.NoTrader>
-	<WDYS.TilesAway>{0} is {1} tiles away</WDYS.TilesAway>
-	<WDYS.EnableMaxTile>Enable distance filtering</WDYS.EnableMaxTile>
-	<WDYS.NoPath>Impossible to reach on foot.</WDYS.NoPath>
-	<WDYS.OnlyShowReachable>Only show reachable settlement trade stock</WDYS.OnlyShowReachable>
+	<GOS.OnlyIndustrial>Only industrial and higher tech level faction can send you their trade stock information</GOS.OnlyIndustrial>
+  <GOS.NeedTradeConsole>You need a trade console to receive trade stock information</GOS.NeedTradeConsole>
+  <GOS.GlobalStockTab>Global search tab</GOS.GlobalStockTab>
+	<GOS.MaxDays>Only get trade stock of settlements {0} tiles or less away from the negotiator's settlement/caravan</GOS.MaxDays>
+	<GOS.NoTrader>No traders available</GOS.NoTrader>
+	<GOS.TilesAway>{0} is {1} tiles away</GOS.TilesAway>
+	<GOS.EnableMaxTile>Enable distance filtering</GOS.EnableMaxTile>
+	<GOS.NoPath>Impossible to reach on foot.</GOS.NoPath>
+	<GOS.OnlyShowReachable>Only show reachable settlement trade stock</GOS.OnlyShowReachable>
 </LanguageData>

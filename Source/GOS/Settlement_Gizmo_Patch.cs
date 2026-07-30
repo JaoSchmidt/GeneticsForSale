@@ -5,7 +5,7 @@ using RimWorld;
 using RimWorld.Planet;
 using Verse;
 
-namespace WDYS
+namespace GOS
 {
     [HarmonyPatch(typeof(Settlement), "GetGizmos")]
     public static class Settlement_Gizmo_Patch
@@ -25,8 +25,8 @@ namespace WDYS
                 List<Gizmo> gizmoList = __result.ToList();
                 gizmoList.Add(new Command_Action
                 {
-                    defaultLabel = "WDYS.CommandShowSettlementGoods".Translate(),
-                    defaultDesc = "WDYS.CommandShowSettlementGoodsDesc".Translate(),
+                    defaultLabel = "GOS.CommandShowSettlementGoods".Translate(),
+                    defaultDesc = "GOS.CommandShowSettlementGoodsDesc".Translate(),
                     icon = Settlement.ShowSellableItemsCommand,
                     action = delegate ()
                     {
