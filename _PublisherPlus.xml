@@ -6,7 +6,6 @@
     <exclude>.editorconfig</exclude>
     <exclude>.gitattributes</exclude>
     <exclude>Art</exclude>
-    <exclude>RimWorldSource</exclude>
     <exclude>Source</exclude>
   </Excluded> 
 </Configuration>

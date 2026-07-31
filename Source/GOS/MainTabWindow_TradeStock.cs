@@ -267,7 +267,10 @@ namespace GOS
                 into.SetOrAdd(pair.Key, new List<Tradeable>());
                 if (m_search != "")
                 {
-                    foreach (Tradeable tr in pair.Value.ToList().FindAll(tr => tr.Label.ToLower().Contains(m_search.ToLower())))
+                    foreach (Tradeable tr in pair.Value.ToList().FindAll(
+                          tr => tr.Label.ToLower().Contains(m_search.ToLower()) ||
+                          (tr.TipDescription != null && tr.TipDescription.ToLower().Contains(m_search.ToLower()))
+                        ))
                     {
                         into[pair.Key].Add(tr);
                     }
