@@ -15,9 +15,8 @@ namespace GOS
         {
             if (__instance.CanTradeNow && !__instance.Faction.HostileTo(Faction.OfPlayer))
             {
-                if ((GOS_Mod.settings.needTradeConsole && GOS_Mod.settings.onlyIndustrialAndHigher && __instance.Faction.def.techLevel < TechLevel.Industrial) ||
-                    (GOS_Mod.settings.needTradeConsole &&
-                     Find.Maps.Find(map => map.ParentFaction == Faction.OfPlayer &&
+                if ((__instance.Faction.def.techLevel < TechLevel.Industrial) ||
+                    (Find.Maps.Find(map => map.ParentFaction == Faction.OfPlayer &&
                         map.listerBuildings.allBuildingsColonist.Exists(b => b is Building_CommsConsole && b != null && b.GetComp<CompPowerTrader>().PowerOn)) == null))
                 {
                     return;

@@ -148,7 +148,7 @@ namespace GOS
                 if (fac != Faction.OfPlayer &&
                     s.CanTradeNow &&
                     !fac.HostileTo(Faction.OfPlayer) &&
-                    (!GOS_Mod.settings.onlyIndustrialAndHigher || (GOS_Mod.settings.onlyIndustrialAndHigher && s.Faction.def.techLevel >= TechLevel.Industrial)))
+                    (s.Faction.def.techLevel >= TechLevel.Industrial))
                 {
                     m_traders.Add(s);
                 }
