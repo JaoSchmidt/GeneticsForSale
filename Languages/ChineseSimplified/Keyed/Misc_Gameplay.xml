@@ -26,5 +26,6 @@
 
   <GOS.OnlyIndustrial>仅能查看工业时代以上科技的派系基地的待售物品信息</GOS.OnlyIndustrial>
   <GOS.NeedTradeConsole>需要通讯台接收待售物品信息: </GOS.NeedTradeConsole>
+  <GOS.NoItems>没有待售物品</GOS.NoItems>
 
 </LanguageData>

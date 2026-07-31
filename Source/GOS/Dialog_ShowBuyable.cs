@@ -17,9 +17,6 @@ namespace GOS
         private readonly ITrader m_trader;
         private List<Tradeable> m_cachedTradeables = new List<Tradeable>();
         private Vector2 m_scrollPosition = Vector2.zero;
-        private string m_search = "";
-
-        private bool m_showItem = true;
 
         public Dialog_ShowBuyable(ITrader trader, Pawn negotiator, Settlement settlement)
         {
@@ -58,13 +55,6 @@ namespace GOS
             num += 60f;
             Text.Anchor = TextAnchor.MiddleLeft;
 
-            // Search bar
-            Rect labelRect = new Rect(0f, 10f + num, 150f, 30f);
-            Widgets.Label(labelRect, "GOS.SearchBar".Translate());
-            Rect searchRect = new Rect(labelRect.width + 10f, 10f + num, inRect.width - labelRect.width - 30f, 30f);
-            m_search = Widgets.TextField(searchRect, m_search);
-            num += 50f;
-
             // Draw pawn
             if (m_negotiator != null)
             {
@@ -77,7 +67,7 @@ namespace GOS
 
             // Draw goods
             Rect mainRect = new Rect(0f, 10f + num, inRect.width, inRect.height - num - 100f);
-            FillMainRect(mainRect, m_search);
+            FillMainRect(mainRect);
 
             Rect rect4 = new Rect((mainRect.width / 2f) - 80f, mainRect.y + mainRect.height + 40f, 160f, 40f);
             if (Widgets.ButtonText(rect4, "GOS.Quit".Translate(), true, true, true))
@@ -95,20 +85,10 @@ namespace GOS
                 GUI.BeginGroup(rect);
                 float num = rect.width;
 
-                Rect tradRect = new Rect(num - 75f, 0f, 75f, rect.height);
                 if (trad.CountHeldBy(Transactor.Trader) is int tradCount && tradCount != 0 && trad.IsThing)
                 {
-                    if (Mouse.IsOver(tradRect))
-                    {
-                        Widgets.DrawHighlight(tradRect);
-                    }
                     Text.Anchor = TextAnchor.MiddleRight;
-                    Rect countRect = tradRect;
-                    countRect.xMin += 5f;
-                    countRect.xMax -= 5f;
-                    Widgets.Label(countRect, tradCount.ToStringCached());
-                    TooltipHandler.TipRegionByKey(tradRect, "TraderCount");
-                    Rect priceRect = new Rect(tradRect.x - 100f, 0f, 100f, rect.height);
+                    Rect priceRect = new Rect(num - 175f, 0f, 175f, rect.height);
                     Text.Anchor = TextAnchor.MiddleRight;
                     DrawPrice(priceRect, trad);
                 }
@@ -199,13 +179,21 @@ namespace GOS
             GUI.color = Color.white;
         }
 
-        private void FillMainRect(Rect mainRect, string search)
+        private void FillMainRect(Rect mainRect)
         {
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.MiddleLeft;
 
+            if (!m_cachedTradeables.Any(tr => Is(tr, ThingCategoryDefOf.Items)))
+            {
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(mainRect, "GOS.NoItems".Translate());
+                Text.Anchor = TextAnchor.MiddleLeft;
+                return;
+            }
+
             int line = 9;
-            if (m_showItem) line += m_cachedTradeables.FindAll(tr => Is(tr, ThingCategoryDefOf.Items) && tr.ThingDef.label.ToLower().Contains(search.ToLower())).Count;
+            line += m_cachedTradeables.FindAll(tr => Is(tr, ThingCategoryDefOf.Items)).Count;
 
             float height = line * 30f;
             Rect viewRect = new Rect(0f, 0f, mainRect.width - 16f, height);
@@ -213,7 +201,7 @@ namespace GOS
 
             float num = 0f;
 
-            Show(ThingCategoryDefOf.Items, viewRect, ref num, ref m_showItem);
+            Show(ThingCategoryDefOf.Items, viewRect, ref num);
 
             Widgets.EndScrollView();
             Text.Anchor = TextAnchor.UpperLeft;
@@ -221,23 +209,20 @@ namespace GOS
 
         private bool Is(Tradeable tr, ThingCategoryDef def) => tr.ThingDef.thingCategories != null && (tr.ThingDef.thingCategories.Contains(def) || tr.ThingDef.thingCategories.FindAll(c => c.Parents.Contains(def)).Any());
 
-        private float Show(ThingCategoryDef cat, Rect viewRect, ref float num, ref bool show)
+        private float Show(ThingCategoryDef cat, Rect viewRect, ref float num)
         {
             int index = 0, n = 0;
             Rect lRect = new Rect(0f, num, viewRect.width, 30f);
-            Widgets.CheckboxLabeled(lRect, cat.LabelCap, ref show);
+            Widgets.Label(lRect, cat.LabelCap);
             num += 30f;
             index++;
-            if (show)
+            foreach (var item in m_cachedTradeables.FindAll(tr => Is(tr, cat)))
             {
-                foreach (var item in m_cachedTradeables.FindAll(tr => Is(tr, cat) && tr.ThingDef.label.ToLower().Contains(m_search.ToLower())))
-                {
-                    Rect rect = new Rect(0f, num, viewRect.width, 30f);
-                    DrawTradeableRow(rect, item, index);
-                    num += 30f;
-                    index++;
-                    n++;
-                }
+                Rect rect = new Rect(0f, num, viewRect.width, 30f);
+                DrawTradeableRow(rect, item, index);
+                num += 30f;
+                index++;
+                n++;
             }
 
             if (n > 0)

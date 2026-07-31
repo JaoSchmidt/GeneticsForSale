@@ -29,6 +29,7 @@
   <GOS.GlobalStockTab>Global search tab</GOS.GlobalStockTab>
 	<GOS.MaxDays>Only get trade stock of settlements {0} tiles or less away from the negotiator's settlement/caravan</GOS.MaxDays>
 	<GOS.NoTrader>No traders available</GOS.NoTrader>
+	<GOS.NoItems>No items to display</GOS.NoItems>
 	<GOS.TilesAway>{0} is {1} tiles away</GOS.TilesAway>
 	<GOS.EnableMaxTile>Enable distance filtering</GOS.EnableMaxTile>
 	<GOS.NoPath>Impossible to reach on foot.</GOS.NoPath>
