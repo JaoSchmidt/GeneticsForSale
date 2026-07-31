@@ -23,15 +23,12 @@ namespace GOS
 
         private readonly List<Settlement> m_traders = new List<Settlement>();
         private readonly Dictionary<Settlement, string> m_traderRestockIn = new Dictionary<Settlement, string>();
-        private readonly Dictionary<ITrader, int> m_traderTileDistance = new Dictionary<ITrader, int>();
 
         private readonly Dictionary<ITrader, List<Tradeable>> m_cachedTradeableItem = new Dictionary<ITrader, List<Tradeable>>();
 
         private readonly Dictionary<ITrader, List<Tradeable>> m_cachedTradeableItemS = new Dictionary<ITrader, List<Tradeable>>();
 
         private readonly Dictionary<Tradeable, string[]> m_priceStrCache = new Dictionary<Tradeable, string[]>();
-
-        private bool m_showItem = true;
 
         private int m_lineItem;
 
@@ -116,7 +113,6 @@ namespace GOS
         private void ResetStocks()
         {
             m_traders.Clear();
-            m_traderTileDistance.Clear();
             m_cachedTradeableItem.Clear();
 
             m_priceStrCache.Clear();
@@ -147,7 +143,6 @@ namespace GOS
             for (int i = 0; i < settlements.Count; i++)
             {
                 var s = settlements[i];
-                int dist = worldGrid.TraversalDistanceBetween(s.Tile, nTile, false);
 
                 var fac = s.Faction;
                 if (fac != Faction.OfPlayer &&
@@ -156,7 +151,6 @@ namespace GOS
                     (!GOS_Mod.settings.onlyIndustrialAndHigher || (GOS_Mod.settings.onlyIndustrialAndHigher && s.Faction.def.techLevel >= TechLevel.Industrial)))
                 {
                     m_traders.Add(s);
-                    m_traderTileDistance.Add(s, dist);
                 }
             }
         }
@@ -238,7 +232,7 @@ namespace GOS
             Widgets.BeginScrollView(mainRect, ref m_scrollPosition, viewRect);
 
             m_count = 0f;
-            if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0) Show("GOS.Items".Translate(), viewRect, mainRect, m_cachedTradeableItemS, ref m_showItem);
+            if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0) Show("GOS.Genes".Translate(), viewRect, mainRect, m_cachedTradeableItemS);
 
             Widgets.EndScrollView();
             Text.Anchor = TextAnchor.UpperLeft;
@@ -252,7 +246,7 @@ namespace GOS
 
             m_lineItem = CountListInDic(m_cachedTradeableItemS);
 
-            if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0 && m_showItem) m_line += m_lineItem + 1;
+            if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0) m_line += m_lineItem + 1;
             else if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0) m_line++;
         }
 
@@ -285,32 +279,27 @@ namespace GOS
             }
         }
 
-        private void Show<T>(string cat, Rect viewRect, Rect mainRect, Dictionary<ITrader, List<T>> dic, ref bool show)
+        private void Show<T>(string cat, Rect viewRect, Rect mainRect, Dictionary<ITrader, List<T>> dic)
         {
-            bool showS = show;
             int index = 0;
             Rect lRect = new Rect(0f, m_count, viewRect.width, 30f);
-            Widgets.CheckboxLabeled(lRect, cat, ref show);
+            Widgets.Label(lRect, cat);
             index++;
             m_count += 30f;
 
-            if (show != showS) CacheSearchResult();
-            if (show)
+            Widgets.DrawLineHorizontal(lRect.x, lRect.y + 28f, lRect.width);
+            Widgets.DrawLineHorizontal(lRect.x, lRect.y, lRect.width);
+            foreach (var pair in dic)
             {
-                Widgets.DrawLineHorizontal(lRect.x, lRect.y + 28f, lRect.width);
-                Widgets.DrawLineHorizontal(lRect.x, lRect.y, lRect.width);
-                foreach (var pair in dic)
+                foreach (var item in pair.Value.Cast<Tradeable>())
                 {
-                    foreach (var item in pair.Value.Cast<Tradeable>())
+                    if (m_count > m_scrollPosition.y - 5f && m_count < m_scrollPosition.y + mainRect.height)
                     {
-                        if (m_count > m_scrollPosition.y - 5f && m_count < m_scrollPosition.y + mainRect.height)
-                        {
-                            Rect rect = new Rect(0f, m_count, viewRect.width, 30f);
-                            DrawTradeableRow(rect, item, index, pair.Key);
-                            index++;
-                        }
-                        m_count += 30f;
+                        Rect rect = new Rect(0f, m_count, viewRect.width, 30f);
+                        DrawTradeableRow(rect, item, index, pair.Key);
+                        index++;
                     }
+                    m_count += 30f;
                 }
             }
         }
@@ -323,13 +312,10 @@ namespace GOS
             GUI.BeginGroup(rect);
             float num = rect.width;
 
-            Rect countRect = new Rect(num - 55f, 0f, 55f, rect.height);
-            DrawCount(countRect, trad);
-
-            Rect priceRect = new Rect(num - 55f - 55f, 0f, 55f, rect.height);
+            Rect priceRect = new Rect(num - 110f, 0f, 110f, rect.height);
             DrawPrice(priceRect, trad);
 
-            num -= countRect.width + priceRect.width;
+            num -= priceRect.width;
 
             DrawTraderInfo(rect, trader, ref num);
 
@@ -349,18 +335,6 @@ namespace GOS
 
             Text.Anchor = TextAnchor.MiddleRight;
             Widgets.Label(rect, m_priceStrCache[trad][0]);
-        }
-
-        private void DrawCount(Rect rect, Tradeable trad)
-        {
-            if (Mouse.IsOver(rect))
-            {
-                Widgets.DrawHighlight(rect);
-                TooltipHandler.TipRegion(rect, "TraderCount".Translate());
-            }
-
-            Text.Anchor = TextAnchor.MiddleRight;
-            Widgets.Label(rect, trad.CountHeldBy(Transactor.Trader).ToStringCached());
         }
 
         private void DrawTraderInfo(Rect rect, ITrader trader, ref float num)
@@ -388,8 +362,12 @@ namespace GOS
                 if (Mouse.IsOver(jumpRect))
                 {
                     Widgets.DrawHighlight(jumpRect);
-                    var dist = m_traderTileDistance[settlement] != -1 && m_traderTileDistance[settlement] != int.MaxValue ? "GOS.TilesAway".Translate(settlement.Name, m_traderTileDistance[settlement]) : "GOS.NoPath".Translate();
-                    TooltipHandler.TipRegion(jumpRect, dist);
+
+                    var nTile = Find.CurrentMap.Tile;
+                    var worldGrid = Find.WorldGrid;
+                    int distNumber = worldGrid.TraversalDistanceBetween(settlement.Tile, nTile, false);
+                    var distString = distNumber != int.MaxValue ? "GOS.TilesAway".Translate(settlement.Name, distNumber) : "GOS.NoPath".Translate();
+                    TooltipHandler.TipRegion(jumpRect, distString);
                 }
                 if (Widgets.ButtonInvisible(jumpRect))
                 {
