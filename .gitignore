@@ -10,6 +10,7 @@
 *.userosscache
 *.sln.docstates
 IL/
+RimWorldSource/
 Directory.Build.props
 Directory.Build.targets
 

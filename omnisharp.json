@@ -4,8 +4,10 @@
     "Platform": "AnyCPU",
     "Configuration": "Debug"
   },
-  "RoslynExtensions": {
+  "RoslynExtensionsOptions": {
     "EnableAnalyzersSupport": true,
-    "EnableDecompilationSupport": true
+    "EnableDecompilationSupport": true,
+    "EnableImportCompletion": true,
+    "EnableAsyncCompletion": true,
   }
 }

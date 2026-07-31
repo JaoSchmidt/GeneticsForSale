@@ -3,7 +3,7 @@
   <MainButtonDef>
     <defName>WFS_TradeStock</defName>
     <label>trade stock</label>
-    <description>Examine the world current trade stock.</description>
+    <description>Examine the world current available genepacks.</description>
     <tabWindowClass>GOS.MainTabWindow_TradeStock</tabWindowClass>
     <order>75</order>
     <validWithoutMap>true</validWithoutMap>

@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using Verse;
 
 namespace GOS
@@ -6,17 +6,15 @@ namespace GOS
     [StaticConstructorOnStartup]
     internal class DefAlterer
     {
-        static DefAlterer()
-        {
-            DoAlteration();
-        }
-
+        static DefAlterer() { DoAlteration(); }
         public static void DoAlteration()
         {
-            if (WDYS_Mod.settings.activateGlobalStockTab)
-                DefDatabase<MainButtonDef>.GetNamed("WFS_TradeStock").buttonVisible = true;
+            if (GOS_Mod.settings.activateGlobalStockTab)
+                DefDatabase<MainButtonDef>.GetNamed("GOS_TradeStock").buttonVisible =
+                    true;
             else
-                DefDatabase<MainButtonDef>.GetNamed("WFS_TradeStock").buttonVisible = false;
+                DefDatabase<MainButtonDef>.GetNamed("GOS_TradeStock").buttonVisible =
+                    false;
         }
     }
 }

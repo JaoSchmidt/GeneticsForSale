@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
@@ -10,82 +10,49 @@ namespace GOS
 {
     internal class MainTabWindow_TradeStock : MainTabWindow
     {
-        private readonly TransferableSorterDef sorter = TransferableSorterDefOf.Category;
+        private readonly TransferableSorterDef m_sorter = TransferableSorterDefOf.Category;
 
-        private int line;
-        private float count;
-        private Pawn negotiator;
-        private bool haveConsole;
-        private string search = "";
-        private string lastsearch = ".";
-        private float negotiatorStat;
-        private Vector2 scrollPosition;
+        private int m_line;
+        private float m_count;
+        private Pawn m_negotiator;
+        private bool m_haveConsole;
+        private string m_search = "";
+        private string m_lastsearch = ".";
+        private float m_negotiatorStat;
+        private Vector2 m_scrollPosition;
 
-        private readonly List<Settlement> traders = new List<Settlement>();
-        private readonly Dictionary<Settlement, string> traderRestockIn = new Dictionary<Settlement, string>();
-        private readonly Dictionary<ITrader, int> traderTileDistance = new Dictionary<ITrader, int>();
-        private readonly Dictionary<ITrader, int> tradersCurrency = new Dictionary<ITrader, int>();
+        private readonly List<Settlement> m_traders = new List<Settlement>();
+        private readonly Dictionary<Settlement, string> m_traderRestockIn = new Dictionary<Settlement, string>();
+        private readonly Dictionary<ITrader, int> m_traderTileDistance = new Dictionary<ITrader, int>();
 
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableManufactured = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableResourcesRaw = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable_Pawn>> cachedTradeablePawns = new Dictionary<ITrader, List<Tradeable_Pawn>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableBuildings = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableApparel = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableWeapons = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableItem = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableFood = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedNoMainCat = new Dictionary<ITrader, List<Tradeable>>();
+        private readonly Dictionary<ITrader, List<Tradeable>> m_cachedTradeableItem = new Dictionary<ITrader, List<Tradeable>>();
 
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableManufacturedS = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableResourcesRawS = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable_Pawn>> cachedTradeablePawnsS = new Dictionary<ITrader, List<Tradeable_Pawn>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableBuildingsS = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableApparelS = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableWeaponsS = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableItemS = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedTradeableFoodS = new Dictionary<ITrader, List<Tradeable>>();
-        private readonly Dictionary<ITrader, List<Tradeable>> cachedNoMainCatS = new Dictionary<ITrader, List<Tradeable>>();
+        private readonly Dictionary<ITrader, List<Tradeable>> m_cachedTradeableItemS = new Dictionary<ITrader, List<Tradeable>>();
 
-        private readonly Dictionary<Tradeable, string[]> priceStrCache = new Dictionary<Tradeable, string[]>();
+        private readonly Dictionary<Tradeable, string[]> m_priceStrCache = new Dictionary<Tradeable, string[]>();
 
-        private bool showManufactured = true;
-        private bool showBuildings = true;
-        private bool showApparel = true;
-        private bool showWeapons = true;
-        private bool showOthers = true;
-        private bool showPawns = true;
-        private bool showFood = true;
-        private bool showItem = true;
-        private bool showRaw = true;
+        private bool m_showItem = true;
 
-        private int lineManufactured;
-        private int lineBuildings;
-        private int lineApparel;
-        private int lineWeapons;
-        private int lineOthers;
-        private int linePawns;
-        private int lineFood;
-        private int lineItem;
-        private int lineRaw;
+        private int m_lineItem;
 
         public override Vector2 RequestedTabSize => new Vector2(1010f, 640f);
 
         public override void PreOpen()
         {
             base.PreOpen();
-            if (negotiator == null || negotiator.Dead || negotiator.Downed || negotiator.Faction != Faction.OfPlayer)
+            if (m_negotiator == null || m_negotiator.Dead || m_negotiator.Downed || m_negotiator.Faction != Faction.OfPlayer)
             {
                 ResetNegotiator();
                 ResetStocks();
             }
-            if (tradersCurrency.Count == 0 || traders.Any(t => t.NextRestockTick - Find.TickManager.TicksGame <= 0)) ResetStocks();
+            if (m_cachedTradeableItem.Count == 0 || m_traders.Any(t => t.NextRestockTick - Find.TickManager.TicksGame <= 0)) ResetStocks();
 
-            foreach (Settlement t in traders.Cast<Settlement>())
+            foreach (Settlement t in m_traders.Cast<Settlement>())
             {
-                traderRestockIn.SetOrAdd(t, (t.NextRestockTick - Find.TickManager.TicksGame).ToStringTicksToDays());
+                m_traderRestockIn.SetOrAdd(t, (t.NextRestockTick - Find.TickManager.TicksGame).ToStringTicksToDays());
             }
 
-            haveConsole = Find.CurrentMap.listerBuildings.allBuildingsColonist.Any(b => b.def.IsCommsConsole && b.GetComp<CompPowerTrader>() is CompPowerTrader ct && ct.PowerOn);
+            m_haveConsole = Find.CurrentMap.listerBuildings.allBuildingsColonist.Any(b => b.def.IsCommsConsole && b.GetComp<CompPowerTrader>() is CompPowerTrader ct && ct.PowerOn);
         }
 
         public override void DoWindowContents(Rect inRect)
@@ -98,16 +65,16 @@ namespace GOS
             Rect labelRect = new Rect(0f, 10f + num, 150f, 30f);
             Widgets.Label(labelRect, "GOS.SearchBar".Translate());
             Rect searchRect = new Rect(labelRect.width + 10f, 10f + num, inRect.width - labelRect.width - 116f, 30f);
-            search = Widgets.TextField(searchRect, search);
+            m_search = Widgets.TextField(searchRect, m_search);
             // Reset button
             Rect resetRect = new Rect(labelRect.width + searchRect.width + 20f, 10f + num, inRect.width - labelRect.width - searchRect.width - 36f, 30f);
             if (Widgets.ButtonText(resetRect, "GOS.Reset".Translate()))
             {
                 ResetStocks();
                 ResetNegotiator();
-                foreach (Settlement t in traders.Cast<Settlement>())
+                foreach (Settlement t in m_traders.Cast<Settlement>())
                 {
-                    traderRestockIn.SetOrAdd(t, (t.NextRestockTick - Find.TickManager.TicksGame).ToStringTicksToDays());
+                    m_traderRestockIn.SetOrAdd(t, (t.NextRestockTick - Find.TickManager.TicksGame).ToStringTicksToDays());
                 }
             }
             TooltipHandler.TipRegion(resetRect, "GOS.ResetToolTip".Translate());
@@ -115,22 +82,22 @@ namespace GOS
 
             // Draw pawn
             Text.Anchor = TextAnchor.MiddleLeft;
-            if (negotiator != null)
+            if (m_negotiator != null)
             {
                 Rect pawnIconRow = new Rect(10f, 10f + num, 40f, 40f);
                 Rect pawnTextRow = new Rect(70f, 10f + num, windowRect.width - 70f, 40f);
-                Widgets.ThingIcon(pawnIconRow, negotiator);
-                Widgets.Label(pawnTextRow, "GOS.Pawn".Translate(negotiator.NameFullColored, negotiatorStat.ToStringPercent()));
+                Widgets.ThingIcon(pawnIconRow, m_negotiator);
+                Widgets.Label(pawnTextRow, "GOS.Pawn".Translate(m_negotiator.NameFullColored, m_negotiatorStat.ToStringPercent()));
                 num += 50f;
             }
 
             Rect mainRect = new Rect(0f, 10f + num, inRect.width, inRect.height - num - 10f);
-            if (traders.Count > 0 && ((WDYS_Mod.settings.needTradeConsole && haveConsole) || !WDYS_Mod.settings.needTradeConsole))
+            if (m_traders.Count > 0 && ((GOS_Mod.settings.needTradeConsole && m_haveConsole) || !GOS_Mod.settings.needTradeConsole))
             {
                 // Draw goods
                 FillMainRect(mainRect);
             }
-            else if (traders.Count == 0)
+            else if (m_traders.Count == 0)
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
                 Widgets.Label(mainRect, "GOS.NoTrader".Translate());
@@ -148,52 +115,26 @@ namespace GOS
 
         private void ResetStocks()
         {
-            traders.Clear();
-            tradersCurrency.Clear();
-            traderTileDistance.Clear();
+            m_traders.Clear();
+            m_traderTileDistance.Clear();
+            m_cachedTradeableItem.Clear();
 
-            cachedTradeableManufactured.Clear();
-            cachedTradeableResourcesRaw.Clear();
-            cachedTradeableBuildings.Clear();
-            cachedTradeableApparel.Clear();
-            cachedTradeableWeapons.Clear();
-            cachedTradeablePawns.Clear();
-            cachedTradeableFood.Clear();
-            cachedTradeableItem.Clear();
-            cachedNoMainCat.Clear();
+            m_priceStrCache.Clear();
 
-            priceStrCache.Clear();
+            m_search = "";
+            m_lastsearch = ".";
 
-            search = "";
-            lastsearch = ".";
-
-            cachedTradeableManufacturedS.Clear();
-            cachedTradeableResourcesRawS.Clear();
-            cachedTradeableBuildingsS.Clear();
-            cachedTradeableApparelS.Clear();
-            cachedTradeableWeaponsS.Clear();
-            cachedTradeablePawnsS.Clear();
-            cachedTradeableFoodS.Clear();
-            cachedTradeableItemS.Clear();
-            cachedNoMainCatS.Clear();
+            m_cachedTradeableItemS.Clear();
 
             FindValidSettlements();
 
-            if (traders.Count > 0)
+            if (m_traders.Count > 0)
             {
-                foreach (ITrader trader in traders)
+                foreach (ITrader trader in m_traders)
                 {
                     CacheTradeables(trader);
                 }
-                Sort(cachedTradeableManufactured);
-                Sort(cachedTradeableResourcesRaw);
-                Sort(cachedTradeableBuildings);
-                Sort(cachedTradeableApparel);
-                Sort(cachedTradeableWeapons);
-                Sort(cachedTradeablePawns);
-                Sort(cachedTradeableFood);
-                Sort(cachedTradeableItem);
-                Sort(cachedNoMainCat);
+                Sort(m_cachedTradeableItem);
             }
         }
 
@@ -207,53 +148,38 @@ namespace GOS
             {
                 var s = settlements[i];
                 int dist = worldGrid.TraversalDistanceBetween(s.Tile, nTile, false);
-                // Skip if cannot reach
-                if (WDYS_Mod.settings.onlyShowReachable && dist == int.MaxValue)
-                    continue;
 
                 var fac = s.Faction;
                 if (fac != Faction.OfPlayer &&
                     s.CanTradeNow &&
                     !fac.HostileTo(Faction.OfPlayer) &&
-                    (!WDYS_Mod.settings.activateMaxTile || (WDYS_Mod.settings.activateMaxTile && dist <= WDYS_Mod.settings.maxTiles) || (!WDYS_Mod.settings.onlyShowReachable && dist == int.MaxValue)) &&
-                    (!WDYS_Mod.settings.onlyIndustrialAndHigher || (WDYS_Mod.settings.onlyIndustrialAndHigher && s.Faction.def.techLevel >= TechLevel.Industrial)))
+                    (!GOS_Mod.settings.onlyIndustrialAndHigher || (GOS_Mod.settings.onlyIndustrialAndHigher && s.Faction.def.techLevel >= TechLevel.Industrial)))
                 {
-                    traders.Add(s);
-                    traderTileDistance.Add(s, dist);
+                    m_traders.Add(s);
+                    m_traderTileDistance.Add(s, dist);
                 }
             }
         }
 
         private void CacheTradeables(ITrader trader)
         {
-            TradeSession.playerNegotiator = negotiator;
+            TradeSession.playerNegotiator = m_negotiator;
             TradeSession.trader = trader;
             TradeSession.giftMode = false;
 
             foreach (Thing t in trader.Goods)
             {
+              if(t.def.IsWithinCategory(ThingCategoryDefOf.Items) && t.Label.ToLower().StartsWith("gene")){
                 // Create tradeable
-                var tradeable = t is Pawn ? new Tradeable_Pawn() : new Tradeable();
+                var tradeable = new Tradeable();
                 tradeable.AddThing(t, Transactor.Trader);
 
-                if (tradeable.IsCurrency && !tradeable.IsFavor && !tradersCurrency.ContainsKey(trader))
+                if (!tradeable.IsFavor && tradeable.TraderWillTrade)
                 {
-                    tradersCurrency.Add(trader, tradeable.CountHeldBy(Transactor.Trader));
+                    m_priceStrCache.Add(tradeable, new string[] { tradeable.GetPriceFor(TradeAction.PlayerBuys).ToStringMoney(), tradeable.GetPriceTooltip(TradeAction.PlayerBuys) });
+                    AddTo(trader, m_cachedTradeableItem, tradeable);
                 }
-                else if (!tradeable.IsFavor && tradeable.TraderWillTrade)
-                {
-                    priceStrCache.Add(tradeable, new string[] { tradeable.GetPriceFor(TradeAction.PlayerBuys).ToStringMoney(), tradeable.GetPriceTooltip(TradeAction.PlayerBuys) });
-
-                    if (t is Pawn) AddTo(trader, cachedTradeablePawns, tradeable as Tradeable_Pawn);
-                    else if (t.def.IsWithinCategory(ThingCategoryDefOf.ResourcesRaw)) AddTo(trader, cachedTradeableResourcesRaw, tradeable);
-                    else if (t.def.IsWithinCategory(ThingCategoryDefOf.Manufactured)) AddTo(trader, cachedTradeableManufactured, tradeable);
-                    else if (t.def.IsWithinCategory(ThingCategoryDefOf.Buildings) || t.GetInnerIfMinified() is Thing tM && tM.def.IsWithinCategory(ThingCategoryDefOf.Buildings)) AddTo(trader, cachedTradeableBuildings, tradeable);
-                    else if (t.def.IsWithinCategory(ThingCategoryDefOf.Apparel)) AddTo(trader, cachedTradeableApparel, tradeable);
-                    else if (t.def.IsWithinCategory(ThingCategoryDefOf.Weapons)) AddTo(trader, cachedTradeableWeapons, tradeable);
-                    else if (t.def.IsWithinCategory(ThingCategoryDefOf.Foods)) AddTo(trader, cachedTradeableFood, tradeable);
-                    else if (t.def.IsWithinCategory(ThingCategoryDefOf.Items)) AddTo(trader, cachedTradeableItem, tradeable);
-                    else AddTo(trader, cachedNoMainCat, tradeable);
-                }
+              }
             }
         }
 
@@ -263,17 +189,11 @@ namespace GOS
             else dic.Add(trader, new List<Tradeable> { toAdd });
         }
 
-        private void AddTo(ITrader trader, Dictionary<ITrader, List<Tradeable_Pawn>> dic, Tradeable_Pawn toAdd)
-        {
-            if (dic.ContainsKey(trader)) dic[trader].Add(toAdd);
-            else dic.Add(trader, new List<Tradeable_Pawn> { toAdd });
-        }
-
         private void Sort(Dictionary<ITrader, List<Tradeable>> dic)
         {
             for (int i = 0; i < dic.Keys.Count; i++)
             {
-                dic[dic.ElementAt(i).Key] = dic.ElementAt(i).Value.OrderBy((Tradeable tr) => tr, sorter.Comparer).ThenBy((Tradeable tr) => tr.ThingDef.label).ThenBy(delegate (Tradeable tr)
+                dic[dic.ElementAt(i).Key] = dic.ElementAt(i).Value.OrderBy((Tradeable tr) => tr, m_sorter.Comparer).ThenBy((Tradeable tr) => tr.ThingDef.label).ThenBy(delegate (Tradeable tr)
                 {
                     if (tr.AnyThing.TryGetQuality(out QualityCategory result))
                     {
@@ -284,28 +204,20 @@ namespace GOS
             }
         }
 
-        private void Sort(Dictionary<ITrader, List<Tradeable_Pawn>> dic)
-        {
-            for (int i = 0; i < dic.Keys.Count; i++)
-            {
-                dic[dic.ElementAt(i).Key] = dic.ElementAt(i).Value.OrderBy((Tradeable_Pawn tr) => tr, sorter.Comparer).ThenBy((Tradeable_Pawn tr) => tr.ThingDef.label).ToList();
-            }
-        }
-
         private void ResetNegotiator()
         {
-            negotiator = null;
-            negotiatorStat = -1f;
+            m_negotiator = null;
+            m_negotiatorStat = -1f;
 
             foreach (Pawn pawn in Find.CurrentMap.mapPawns.FreeColonistsSpawned)
             {
                 if (pawn.IsColonist && !pawn.WorkTagIsDisabled(WorkTags.Social))
                 {
                     float tempStat = pawn?.GetStatValue(StatDefOf.TradePriceImprovement) ?? 0f;
-                    if (tempStat > negotiatorStat)
+                    if (tempStat > m_negotiatorStat)
                     {
-                        negotiatorStat = tempStat;
-                        negotiator = pawn;
+                        m_negotiatorStat = tempStat;
+                        m_negotiator = pawn;
                     }
                 }
             }
@@ -316,25 +228,17 @@ namespace GOS
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.MiddleLeft;
 
-            if (lastsearch != search)
+            if (m_lastsearch != m_search)
             {
                 CacheSearchResult();
-                lastsearch = search;
+                m_lastsearch = m_search;
             }
 
-            Rect viewRect = new Rect(0f, 0f, mainRect.width - 16f, line * 30f);
-            Widgets.BeginScrollView(mainRect, ref scrollPosition, viewRect);
+            Rect viewRect = new Rect(0f, 0f, mainRect.width - 16f, m_line * 30f);
+            Widgets.BeginScrollView(mainRect, ref m_scrollPosition, viewRect);
 
-            count = 0f;
-            if (cachedTradeableFood.Count > 0 && lineFood > 0) Show("GOS.Foods".Translate(), viewRect, mainRect, cachedTradeableFoodS, ref showFood);
-            if (cachedTradeableResourcesRaw.Count > 0 && lineRaw > 0) Show("GOS.ResourcesRaw".Translate(), viewRect, mainRect, cachedTradeableResourcesRawS, ref showRaw);
-            if (cachedTradeableManufactured.Count > 0 && lineManufactured > 0) Show("GOS.Manufactured".Translate(), viewRect, mainRect, cachedTradeableManufacturedS, ref showManufactured);
-            if (cachedTradeableApparel.Count > 0 && lineApparel > 0) Show("GOS.Apparel".Translate(), viewRect, mainRect, cachedTradeableApparelS, ref showApparel);
-            if (cachedTradeableWeapons.Count > 0 && lineWeapons > 0) Show("GOS.Weapons".Translate(), viewRect, mainRect, cachedTradeableWeaponsS, ref showWeapons);
-            if (cachedTradeableItem.Count > 0 && lineItem > 0) Show("GOS.Items".Translate(), viewRect, mainRect, cachedTradeableItemS, ref showItem);
-            if (cachedTradeableBuildings.Count > 0 && lineBuildings > 0) Show("GOS.Buildings".Translate(), viewRect, mainRect, cachedTradeableBuildingsS, ref showBuildings);
-            if (cachedTradeablePawns.Count > 0 && linePawns > 0) Show("GOS.Pawns".Translate(), viewRect, mainRect, cachedTradeablePawnsS, ref showPawns);
-            if (cachedNoMainCat.Count > 0 && lineOthers > 0) Show("GOS.Other".Translate(), viewRect, mainRect, cachedNoMainCatS, ref showOthers);
+            m_count = 0f;
+            if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0) Show("GOS.Items".Translate(), viewRect, mainRect, m_cachedTradeableItemS, ref m_showItem);
 
             Widgets.EndScrollView();
             Text.Anchor = TextAnchor.UpperLeft;
@@ -342,46 +246,14 @@ namespace GOS
 
         public void CacheSearchResult()
         {
-            line = 0;
+            m_line = 0;
 
-            CacheSearchInto(cachedTradeableManufactured, cachedTradeableManufacturedS);
-            CacheSearchInto(cachedTradeableResourcesRaw, cachedTradeableResourcesRawS);
-            CacheSearchInto(cachedTradeableBuildings, cachedTradeableBuildingsS);
-            CacheSearchInto(cachedTradeableApparel, cachedTradeableApparelS);
-            CacheSearchInto(cachedTradeableWeapons, cachedTradeableWeaponsS);
-            CacheSearchInto(cachedTradeablePawns, cachedTradeablePawnsS);
-            CacheSearchInto(cachedTradeableFood, cachedTradeableFoodS);
-            CacheSearchInto(cachedTradeableItem, cachedTradeableItemS);
-            CacheSearchInto(cachedNoMainCat, cachedNoMainCatS);
+            CacheSearchInto(m_cachedTradeableItem, m_cachedTradeableItemS);
 
-            lineManufactured = CountListInDic(cachedTradeableManufacturedS);
-            lineBuildings = CountListInDic(cachedTradeableBuildingsS);
-            lineApparel = CountListInDic(cachedTradeableApparelS);
-            lineWeapons = CountListInDic(cachedTradeableWeaponsS);
-            lineOthers = CountListInDic(cachedNoMainCatS);
-            linePawns = CountListInDic(cachedTradeablePawnsS);
-            lineFood = CountListInDic(cachedTradeableFoodS);
-            lineItem = CountListInDic(cachedTradeableItemS);
-            lineRaw = CountListInDic(cachedTradeableResourcesRawS);
+            m_lineItem = CountListInDic(m_cachedTradeableItemS);
 
-            if (cachedTradeableManufactured.Count > 0 && lineManufactured > 0 && showManufactured) line += lineManufactured + 1;
-            else if (cachedTradeableManufactured.Count > 0 && lineManufactured > 0) line++;
-            if (cachedTradeableBuildings.Count > 0 && lineBuildings > 0 && showBuildings) line += lineBuildings + 1;
-            else if (cachedTradeableBuildings.Count > 0 && lineBuildings > 0) line++;
-            if (cachedTradeableApparel.Count > 0 && lineApparel > 0 && showApparel) line += lineApparel + 1;
-            else if (cachedTradeableApparel.Count > 0 && lineApparel > 0) line++;
-            if (cachedTradeableWeapons.Count > 0 && lineWeapons > 0 && showWeapons) line += lineWeapons + 1;
-            else if (cachedTradeableWeapons.Count > 0 && lineWeapons > 0) line++;
-            if (cachedTradeableResourcesRaw.Count > 0 && lineRaw > 0 && showRaw) line += lineRaw + 1;
-            else if (cachedTradeableResourcesRaw.Count > 0 && lineRaw > 0) line++;
-            if (cachedTradeablePawns.Count > 0 && linePawns > 0 && showPawns) line += linePawns + 1;
-            else if (cachedTradeablePawns.Count > 0 && linePawns > 0) line++;
-            if (cachedTradeableFood.Count > 0 && lineFood > 0 && showFood) line += lineFood + 1;
-            else if (cachedTradeableFood.Count > 0 && lineFood > 0) line++;
-            if (cachedTradeableItem.Count > 0 && lineItem > 0 && showItem) line += lineItem + 1;
-            else if (cachedTradeableItem.Count > 0 && lineItem > 0) line++;
-            if (cachedNoMainCat.Count > 0 && lineOthers > 0 && showOthers) line += lineOthers + 1;
-            else if (cachedNoMainCat.Count > 0 && lineOthers > 0) line++;
+            if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0 && m_showItem) m_line += m_lineItem + 1;
+            else if (m_cachedTradeableItem.Count > 0 && m_lineItem > 0) m_line++;
         }
 
         private int CountListInDic<T>(Dictionary<ITrader, List<T>> dic)
@@ -399,28 +271,9 @@ namespace GOS
             foreach (var pair in from)
             {
                 into.SetOrAdd(pair.Key, new List<Tradeable>());
-                if (search != "")
+                if (m_search != "")
                 {
-                    foreach (Tradeable tr in pair.Value.ToList().FindAll(tr => tr.Label.ToLower().Contains(search.ToLower())))
-                    {
-                        into[pair.Key].Add(tr);
-                    }
-                }
-                else
-                {
-                    into[pair.Key].AddRange(from[pair.Key]);
-                }
-            }
-        }
-
-        private void CacheSearchInto(Dictionary<ITrader, List<Tradeable_Pawn>> from, Dictionary<ITrader, List<Tradeable_Pawn>> into)
-        {
-            foreach (var pair in from)
-            {
-                into.SetOrAdd(pair.Key, new List<Tradeable_Pawn>());
-                if (search != "")
-                {
-                    foreach (Tradeable_Pawn tr in pair.Value.ToList().FindAll(tr => tr.Label.ToLower().Contains(search.ToLower())))
+                    foreach (Tradeable tr in pair.Value.ToList().FindAll(tr => tr.Label.ToLower().Contains(m_search.ToLower())))
                     {
                         into[pair.Key].Add(tr);
                     }
@@ -436,10 +289,10 @@ namespace GOS
         {
             bool showS = show;
             int index = 0;
-            Rect lRect = new Rect(0f, count, viewRect.width, 30f);
+            Rect lRect = new Rect(0f, m_count, viewRect.width, 30f);
             Widgets.CheckboxLabeled(lRect, cat, ref show);
             index++;
-            count += 30f;
+            m_count += 30f;
 
             if (show != showS) CacheSearchResult();
             if (show)
@@ -450,13 +303,13 @@ namespace GOS
                 {
                     foreach (var item in pair.Value.Cast<Tradeable>())
                     {
-                        if (count > scrollPosition.y - 5f && count < scrollPosition.y + mainRect.height)
+                        if (m_count > m_scrollPosition.y - 5f && m_count < m_scrollPosition.y + mainRect.height)
                         {
-                            Rect rect = new Rect(0f, count, viewRect.width, 30f);
+                            Rect rect = new Rect(0f, m_count, viewRect.width, 30f);
                             DrawTradeableRow(rect, item, index, pair.Key);
                             index++;
                         }
-                        count += 30f;
+                        m_count += 30f;
                     }
                 }
             }
@@ -491,11 +344,11 @@ namespace GOS
             if (Mouse.IsOver(rect))
             {
                 Widgets.DrawHighlight(rect);
-                TooltipHandler.TipRegion(rect, priceStrCache[trad][1]);
+                TooltipHandler.TipRegion(rect, m_priceStrCache[trad][1]);
             }
 
             Text.Anchor = TextAnchor.MiddleRight;
-            Widgets.Label(rect, priceStrCache[trad][0]);
+            Widgets.Label(rect, m_priceStrCache[trad][0]);
         }
 
         private void DrawCount(Rect rect, Tradeable trad)
@@ -517,7 +370,7 @@ namespace GOS
             {
                 // Restock info
                 Rect settlementRestockRect = new Rect(num - 175f, 0f, 175f, rect.height);
-                Widgets.Label(settlementRestockRect, "GOS.BeforeRestock".Translate(traderRestockIn[settlement]));
+                Widgets.Label(settlementRestockRect, "GOS.BeforeRestock".Translate(m_traderRestockIn[settlement]));
                 num -= 175f;
                 // Settlement name
                 Text.Anchor = TextAnchor.MiddleLeft;
@@ -535,9 +388,8 @@ namespace GOS
                 if (Mouse.IsOver(jumpRect))
                 {
                     Widgets.DrawHighlight(jumpRect);
-                    var dist = traderTileDistance[settlement] != -1 && traderTileDistance[settlement] != int.MaxValue ? "GOS.TilesAway".Translate(settlement.Name, traderTileDistance[settlement]) : "GOS.NoPath".Translate();
-                    var silver = "GOS.HaveXSilver".Translate(settlement.Name, tradersCurrency[trader]);
-                    TooltipHandler.TipRegion(jumpRect, dist + "\n" + silver + ".");
+                    var dist = m_traderTileDistance[settlement] != -1 && m_traderTileDistance[settlement] != int.MaxValue ? "GOS.TilesAway".Translate(settlement.Name, m_traderTileDistance[settlement]) : "GOS.NoPath".Translate();
+                    TooltipHandler.TipRegion(jumpRect, dist);
                 }
                 if (Widgets.ButtonInvisible(jumpRect))
                 {
@@ -552,23 +404,6 @@ namespace GOS
         private void DrawThingInfo(Rect rect, Tradeable trad, float num)
         {
             TransferableUIUtility.DoExtraIcons(trad, rect, ref num);
-
-            if (ModsConfig.IdeologyActive && trad.AnyThing is Pawn pawn && pawn.guest != null)
-            {
-                var label = (pawn.guest.joinStatus == JoinStatus.JoinAsColonist ? "JoinsAsColonist" : "JoinsAsSlave").Translate();
-                var joinRect = new Rect(num - 140f, 0.0f, 140f, rect.height);
-                num -= 140f;
-
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(joinRect, label);
-                Text.Anchor = TextAnchor.UpperLeft;
-
-                if (Mouse.IsOver(joinRect))
-                {
-                    Widgets.DrawHighlight(joinRect);
-                    TooltipHandler.TipRegion(joinRect, (pawn.guest.joinStatus == JoinStatus.JoinAsColonist ? "JoinsAsColonistDesc" : "JoinsAsSlaveDesc").Translate());
-                }
-            }
 
             Rect idRect = new Rect(0f, 0f, num, rect.height);
             TransferableUIUtility.DrawTransferableInfo(trad, idRect, Color.white);

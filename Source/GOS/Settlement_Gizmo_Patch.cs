@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
 
+// clang-format off
 namespace GOS
 {
     [HarmonyPatch(typeof(Settlement), "GetGizmos")]
@@ -14,8 +15,8 @@ namespace GOS
         {
             if (__instance.CanTradeNow && !__instance.Faction.HostileTo(Faction.OfPlayer))
             {
-                if ((WDYS_Mod.settings.needTradeConsole && WDYS_Mod.settings.onlyIndustrialAndHigher && __instance.Faction.def.techLevel < TechLevel.Industrial) ||
-                    (WDYS_Mod.settings.needTradeConsole &&
+                if ((GOS_Mod.settings.needTradeConsole && GOS_Mod.settings.onlyIndustrialAndHigher && __instance.Faction.def.techLevel < TechLevel.Industrial) ||
+                    (GOS_Mod.settings.needTradeConsole &&
                      Find.Maps.Find(map => map.ParentFaction == Faction.OfPlayer &&
                         map.listerBuildings.allBuildingsColonist.Exists(b => b is Building_CommsConsole && b != null && b.GetComp<CompPowerTrader>().PowerOn)) == null))
                 {
