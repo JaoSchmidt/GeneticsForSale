@@ -4,14 +4,14 @@
 	<author>JaoSchmidt</author>
 	<description>Genetics on sale allows you to know what the genes settlements sells before visiting them.
 
-By default you only get trade stock informations when you built a powered comms console.
+You only get trade stock info after a comms console is build and powered.
 
 Fork of 'What's for sale?' by Kikohi, Sarg.</description>
 	<packageId>Jaoschmidt.geneticsonsale</packageId>
 	<supportedVersions>
 		<li>1.6</li>
 	</supportedVersions>
-	 <modIconPath IgnoreIfNoMatchingField="True">UI/WhatsForSaleLogo</modIconPath>
+	 <modIconPath IgnoreIfNoMatchingField="True">UI/gene</modIconPath>
 	<modDependencies>
 		<li>
 			<packageId>brrainz.harmony</packageId>

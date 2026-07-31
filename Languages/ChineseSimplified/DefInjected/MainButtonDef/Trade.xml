@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <WFS_TradeStock.label>贸易库存</WFS_TradeStock.label>
-  <WFS_TradeStock.description>查看世界基地的当前贸易库存。</WFS_TradeStock.description>
+  <GOS_TradeStock.label>贸易库存</GOS_TradeStock.label>
+  <GOS_TradeStock.description>查看世界基地的当前贸易库存。</GOS_TradeStock.description>
 
 
 </LanguageData>

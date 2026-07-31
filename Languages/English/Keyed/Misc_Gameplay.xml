@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<GOS.CommandShowSettlementGoods>What's for sale?</GOS.CommandShowSettlementGoods>
-	<GOS.CommandShowSettlementGoodsDesc>Show what this settlement sells.</GOS.CommandShowSettlementGoodsDesc>
+	<GOS.CommandShowSettlementGoods>Genes for sale</GOS.CommandShowSettlementGoods>
+	<GOS.CommandShowSettlementGoodsDesc>Show what genes this settlement sells.</GOS.CommandShowSettlementGoodsDesc>
 	<GOS.WindowTitle>{0} current trade stock ({1} before restock)</GOS.WindowTitle>
 	<GOS.BeforeRestock>{0} before restock</GOS.BeforeRestock>
 	<GOS.HaveXSilver>{0} have {1} silver</GOS.HaveXSilver>
@@ -21,11 +21,9 @@
 	<GOS.Foods>Foods</GOS.Foods>
 	<GOS.Quit>Close</GOS.Quit>
 	<GOS.Reset>Reset</GOS.Reset>
-	<GOS.ResetToolTip>Reset window.\n(This is not done automatically for performance reasons)</GOS.ResetToolTip>
+	<GOS.ResetToolTip>Reset window</GOS.ResetToolTip>
 	<GOS>Genetics on sale</GOS>
 
-	<GOS.OnlyIndustrial>Only industrial and higher tech level faction can send you their trade stock information</GOS.OnlyIndustrial>
-  <GOS.NeedTradeConsole>You need a trade console to receive trade stock information</GOS.NeedTradeConsole>
   <GOS.GlobalStockTab>Global search tab</GOS.GlobalStockTab>
 	<GOS.MaxDays>Only get trade stock of settlements {0} tiles or less away from the negotiator's settlement/caravan</GOS.MaxDays>
 	<GOS.NoTrader>No traders available</GOS.NoTrader>

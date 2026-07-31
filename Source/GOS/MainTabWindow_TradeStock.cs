@@ -89,7 +89,7 @@ namespace GOS
             }
 
             Rect mainRect = new Rect(0f, 10f + num, inRect.width, inRect.height - num - 10f);
-            if (m_traders.Count > 0 && ((GOS_Mod.settings.needTradeConsole && m_haveConsole) || !GOS_Mod.settings.needTradeConsole))
+            if (m_traders.Count > 0 && m_haveConsole)
             {
                 // Draw goods
                 FillMainRect(mainRect);
